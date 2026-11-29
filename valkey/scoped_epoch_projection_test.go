@@ -68,13 +68,14 @@ func TestScopedEpochProjectionRejectsInvalidOperationsBeforeIO(t *testing.T) {
 	if _, err := projection.Write(ctx, entry, 1, make([]byte, (1<<20)+1), time.Second); err == nil {
 		t.Fatal("Write accepted oversized payload")
 	}
-	if _, err := projection.Advance(nil, 1); err == nil {
+	var absentContext context.Context
+	if _, err := projection.Advance(absentContext, 1); err == nil {
 		t.Fatal("Advance accepted nil context")
 	}
-	if _, _, err := projection.Read(nil, entry, 1); err == nil {
+	if _, _, err := projection.Read(absentContext, entry, 1); err == nil {
 		t.Fatal("Read accepted nil context")
 	}
-	if _, err := projection.Write(nil, entry, 1, nil, time.Second); err == nil {
+	if _, err := projection.Write(absentContext, entry, 1, nil, time.Second); err == nil {
 		t.Fatal("Write accepted nil context")
 	}
 	var zero ScopedEpochProjection
