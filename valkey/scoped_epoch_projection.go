@@ -72,6 +72,7 @@ return 1`
 // must obtain its epoch from current durable authority, not from this cache.
 type ScopedEpochProjection struct {
 	client  native.Client
+	scope   [32]byte
 	prefix  string
 	timeout time.Duration
 }
@@ -98,9 +99,22 @@ func NewScopedEpochProjection(client native.Client, scope [32]byte, timeout time
 	}
 	return &ScopedEpochProjection{
 		client:  client,
+		scope:   scope,
 		prefix:  "authorization:scoped-epoch:v1:{" + hex.EncodeToString(scope[:]) + "}",
 		timeout: timeout,
 	}, nil
+}
+
+// LifecycleProjectionDigest returns a copy of the immutable scope supplied at
+// construction, without consulting Valkey. Consumers can bind lifecycle evidence
+// to this exact projection; the digest does not establish durable authority or
+// authenticate cached bytes. Nil and zero projections return a zero digest and
+// ErrInvalidProjectionInput.
+func (projection *ScopedEpochProjection) LifecycleProjectionDigest() ([32]byte, error) {
+	if projection == nil || projection.scope == [32]byte{} {
+		return [32]byte{}, ErrInvalidProjectionInput
+	}
+	return projection.scope, nil
 }
 
 // Advance atomically raises the cached floor to at least the supplied positive

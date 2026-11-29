@@ -13,6 +13,32 @@ import (
 	"go.uber.org/mock/gomock"
 )
 
+func TestScopedEpochProjectionLifecycleProjectionDigest(t *testing.T) {
+	client := valkeymock.NewClient(gomock.NewController(t))
+	for _, scope := range [][32]byte{{1, 2, 3}, {4, 5, 6}} {
+		want := scope
+		projection, err := NewScopedEpochProjection(client, scope, time.Second)
+		if err != nil {
+			t.Fatal(err)
+		}
+		scope[0]++
+		digest, err := projection.LifecycleProjectionDigest()
+		if err != nil || digest != want {
+			t.Fatal("projection digest does not equal its original configured scope")
+		}
+		digest[0]++
+		if again, err := projection.LifecycleProjectionDigest(); err != nil || again != want {
+			t.Fatal("returned digest mutation changed the projection scope")
+		}
+	}
+	var zero ScopedEpochProjection
+	for _, projection := range []*ScopedEpochProjection{nil, &zero} {
+		if digest, err := projection.LifecycleProjectionDigest(); digest != [32]byte{} || !errors.Is(err, ErrInvalidProjectionInput) {
+			t.Fatal("nil or zero projection digest must return zero and invalid-input error")
+		}
+	}
+}
+
 func TestScopedEpochProjectionRejectsInvalidConstruction(t *testing.T) {
 	client := valkeymock.NewClient(gomock.NewController(t))
 	scope := [32]byte{1}

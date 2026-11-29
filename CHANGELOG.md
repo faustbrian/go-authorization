@@ -11,6 +11,8 @@ versioning for its Go API and portable policy format.
 
 - Add an opt-in Valkey projection with exact scoped epoch advancement. A lost
   floor or stale fill cannot make a prior payload visible through a newer epoch.
+- Expose the configured projection digest without network I/O so lifecycle
+  evidence can distinguish deployments.
 
 ### Maintenance
 
