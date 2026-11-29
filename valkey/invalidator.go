@@ -1,5 +1,6 @@
-// Package valkey distributes monotonic policy revision invalidations through
-// Valkey as advisory hints, not authorization or policy content. New borrows a
+// Package valkey provides advisory revision hints and an optional scoped epoch
+// barrier for caller-authenticated cache payloads. It grants no authorization.
+// New borrows a
 // native Client; Watch owns a Receive goroutine/ticker only until the call joins
 // on cancellation. The client must cooperate; shutdown can otherwise block.
 // Publish uses Lua numeric comparison, not an exact full-uint64 ordering primitive.

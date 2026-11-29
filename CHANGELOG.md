@@ -7,6 +7,11 @@ versioning for its Go API and portable policy format.
 
 ## Unreleased
 
+### Added
+
+- Add an opt-in Valkey projection with exact scoped epoch advancement. A lost
+  floor or stale fill cannot make a prior payload visible through a newer epoch.
+
 ### Maintenance
 
 - Rebind the non-releasable integration harness to published authorization

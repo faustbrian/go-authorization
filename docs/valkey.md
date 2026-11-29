@@ -53,5 +53,25 @@ directly as the correctness path, so a PostgreSQL publication that occurs while
 Valkey is unavailable is still discovered. Valkey only reduces propagation
 latency.
 
+## Scoped authorization projections
+
+`NewScopedEpochProjection` selects an explicit deployment and authorization
+scope by digest. The caller must derive the digest from a canonical encoding
+that separates tenants, organizations and projection formats. It is not a
+substitute for access control or backend isolation.
+
+`Advance` sets a monotonic floor from a current authoritative epoch using
+exact unsigned 64-bit ordering. `Read` and `Write` borrow that floor only when
+it exactly matches the requested epoch. A lost floor yields no usable cached
+payload; recover it from current authority, never from a cached value or an
+unconfirmed old publish. A failed advance is not confirmation of an effect.
+
+The projection has no parser for policy or authorization decisions. Cache
+only bounded payloads that the consumer can authenticate and validate. Supply
+the remaining lifetime of the original observation for writes; the adapter
+caps lifetime at 20 seconds and does not renew it on reads. Cache misses and
+errors cannot establish permission. The caller owns the current authority
+check, any PostgreSQL transaction and any durable lifecycle acknowledgement.
+
 Choose the next guide in the [documentation index](README.md)
 or return to the [repository entry](../README.md) for installation and ownership.
