@@ -32,6 +32,8 @@ renewable freshness lease or an independently committed administrative action.
 The current implementation includes:
 
 - typed requests, decisions, reason codes, and policy identities;
+- one-function rules through `rule.Check`, whose typed `Denial` reports 403
+  or 404, and `EvaluatorFunc`/`AuthorizerFunc` function adapters;
 - deny-overrides, allow-overrides, first-applicable, and priority-order
   composition;
 - structurally immutable revisioned snapshots with atomic optimistic replacement

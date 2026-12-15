@@ -25,6 +25,7 @@ Internal packages and non-releasable fixtures are intentionally excluded.
 | [`github.com/faustbrian/go-authorization/v4/authorizationtest`](../authorizationtest/authorizationtest.go) | Use in tests for deterministic requests, evaluators, assertions, snapshots, and adapter conformance. |
 | [`github.com/faustbrian/go-authorization/v4/policy`](../policy/compiler.go) | Use for strict portable manifests, compilation, diff, dry-run, synchronization, and revisioned activation. |
 | [`github.com/faustbrian/go-authorization/v4/postgres`](../postgres/migration.go) | Use for caller-owned PostgreSQL persistence of complete policy manifests with optimistic revision checks. |
+| [`github.com/faustbrian/go-authorization/v4/rule`](../rule/rule.go) | Use for one-function application rules, such as ownership, over typed values, with a typed 403 or 404 denial. |
 | [`github.com/faustbrian/go-authorization/v4/rbac`](../rbac/document.go) | Use for tenant-safe roles, permissions, assignments, and bounded inheritance. |
 | [`github.com/faustbrian/go-authorization/v4/valkey`](../valkey/invalidator.go) | Use for caller-owned Valkey revision invalidation with durable polling fallback. |
 

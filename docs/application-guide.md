@@ -49,6 +49,54 @@ the authenticated internal subject ID with the authoritative resource owner.
 When ownership is also a domain invariant, load and validate the resource before
 constructing the request.
 
+## One-function rules
+
+When a check is one comparison of typed values, such as "the owner may edit",
+write it as a function and run it with `rule.Check`. No snapshot or model is
+needed:
+
+```go
+func ownerMayEdit(_ context.Context, user User, post Post) (rule.Verdict, error) {
+    switch {
+    case user.TenantID != post.TenantID:
+        return rule.Hide("other-tenant"), nil // 404: do not reveal the post
+    case user.ID != post.OwnerID:
+        return rule.Forbid("not-owner"), nil  // 403
+    default:
+        return rule.Allow(), nil
+    }
+}
+
+err := rule.Check(ctx, currentUser, loadedPost, ownerMayEdit)
+var denial *rule.Denial
+switch {
+case errors.As(err, &denial) && denial.Status == rule.NotFound:
+    renderNotFound(writer, request) // the same response as a missing post
+    return
+case errors.As(err, &denial):
+    renderForbidden(writer, request)
+    return
+case err != nil:
+    http.Error(writer, "authorization failed", http.StatusInternalServerError)
+    return
+}
+```
+
+Only an explicit `rule.Allow()` grants; the zero `Verdict` is a 403 denial.
+A rule error or panic fails closed with `rule.ErrRuleFailed`, without its
+text, and a context that ends while the rule runs refuses even an `Allow`.
+
+A `Hide` denial exists so the subject cannot learn the resource exists. Render
+it byte for byte like the application's real not-found response for a missing
+resource: the same status, body, headers and content type. Any difference,
+such as a different error message, reveals the resource. Never send
+`Denial.Error()` or the denial reason to clients; they are diagnostics for
+logs. The same trust rules apply: pass the authenticated subject and the
+resource loaded from the authoritative store, never values from the request
+body. `authorization.EvaluatorFunc` and `authorization.AuthorizerFunc` adapt a
+function to the `Evaluator` and `Authorizer` interfaces when a one-rule policy
+belongs in a snapshot or a transport adapter.
+
 ## Explicit deny
 
 Use explicit deny for suspension, legal hold, high-risk operations, and narrow
