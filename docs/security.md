@@ -14,6 +14,16 @@ are trustworthy.
   errors/panics and selected count-limit violations with a denied result.
   Cancellation is cooperative; clocks, mappers, decoder/options and downstream
   callbacks are trusted code, not covered by evaluator panic recovery.
+- `rule.Check` grants only when the rule returns `rule.Allow()`; the zero
+  `Verdict` is a 403 denial. A rule error or panic returns `ErrRuleFailed`
+  without the rule's error text, keeping only a cancellation or deadline
+  identity. A nil context or rule is `ErrInvalidCheck`, and a context that has
+  ended before or while the rule runs refuses even an `Allow`. `Denial.Error()`
+  is fixed diagnostic text for logs; render a `Hide` (404) denial exactly like
+  the application's real not-found response.
+- A nil `EvaluatorFunc` or `AuthorizerFunc` returns `ErrNilFunction` instead of
+  panicking. `NewSnapshot` accepts a nil `EvaluatorFunc`, because its interface
+  value is non-nil; Engine then reports an evaluation failure and denies.
 - Tenant policy is isolated unless global inheritance is explicitly enabled.
 - Engine captures one complete snapshot per decision/batch. Metadata is copied;
   evaluator implementations remain borrowed and must be immutable/concurrency-safe.

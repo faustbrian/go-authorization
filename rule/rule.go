@@ -1,10 +1,14 @@
-package policy
+// Package rule runs one-function application authorization rules over typed
+// subjects and resources, such as "the owner may edit". Check returns nil only
+// for an explicit Allow; a refusal is a typed Denial that maps to 403 or 404,
+// and a rule error, panic or ended context fails closed. It uses no manifest,
+// snapshot or Engine and emits no audit events.
+package rule
 
 import (
 	"context"
 	"errors"
 	"fmt"
-	"net/http"
 
 	authorization "github.com/faustbrian/go-authorization/v4"
 )
@@ -43,12 +47,14 @@ func (status DenialStatus) String() string {
 }
 
 // HTTPStatus returns 403 for Forbidden and 404 for NotFound. An unknown status
-// returns 403 so that a malformed denial still refuses.
+// returns 403 so that a malformed denial still refuses. The codes are literals
+// (net/http StatusForbidden and StatusNotFound) so this package stays free of
+// a net/http dependency.
 func (status DenialStatus) HTTPStatus() int {
 	if status == NotFound {
-		return http.StatusNotFound
+		return 404
 	}
-	return http.StatusForbidden
+	return 403
 }
 
 // Verdict is a rule's result. The zero Verdict is a Forbidden denial without a
@@ -102,7 +108,8 @@ func (denial *Denial) HTTPStatus() int { return denial.Status.HTTPStatus() }
 // Check runs a one-function authorization rule for a typed subject and
 // resource. It returns nil only when the rule returns Allow; a refusal is a
 // *Denial carrying Forbidden or NotFound; a nil ctx or rule is ErrInvalidCheck,
-// an already-ended ctx returns its error, and a rule error or panic is
+// a ctx that has ended before or while the rule runs returns its error (even
+// when the rule allowed), and a rule error or panic is
 // ErrRuleFailed with the context's cancellation or deadline error kept when
 // the rule reports one. Every non-nil result refuses; only a *Denial maps to
 // 403 or 404, everything else to a server error.
@@ -118,6 +125,11 @@ func Check[S, R any](ctx context.Context, subject S, resource R, rule Rule[S, R]
 		return err
 	}
 	verdict, err := runRule(ctx, subject, resource, rule)
+	// A context that ended while the rule ran refuses even an Allow, as the
+	// root decision service does.
+	if contextError := ctx.Err(); contextError != nil {
+		return contextError
+	}
 	if err != nil {
 		return err
 	}

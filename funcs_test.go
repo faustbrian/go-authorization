@@ -43,3 +43,24 @@ func TestNilFunctionAdaptersFailInsteadOfPanicking(t *testing.T) {
 		t.Fatalf("nil AuthorizerFunc = %+v, %v, want ErrNilFunction", got, err)
 	}
 }
+
+func TestNilEvaluatorFuncInASnapshotFailsClosedThroughTheEngine(t *testing.T) {
+	t.Parallel()
+
+	var evaluator EvaluatorFunc
+	snapshot, err := NewSnapshot(1, DenyOverrides, PolicyDefinition{ID: "nil-function", Evaluator: evaluator})
+	if err != nil {
+		t.Fatalf("NewSnapshot(nil EvaluatorFunc) error = %v", err)
+	}
+	engine, err := NewEngine(snapshot)
+	if err != nil {
+		t.Fatalf("NewEngine() error = %v", err)
+	}
+	decision, err := engine.Decide(context.Background(), validRequest())
+	if decision.Outcome == Allow {
+		t.Fatalf("Decide() through a nil EvaluatorFunc allowed: %+v, %v", decision, err)
+	}
+	if err == nil && decision.Reason != ReasonEvaluationError {
+		t.Fatalf("Decide() = %+v, %v, want an evaluation failure", decision, err)
+	}
+}

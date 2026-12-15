@@ -52,26 +52,29 @@ constructing the request.
 ## One-function rules
 
 When a check is one comparison of typed values, such as "the owner may edit",
-write it as a function and run it with `policy.Check`. No snapshot or model is
+write it as a function and run it with `rule.Check`. No snapshot or model is
 needed:
 
 ```go
-func ownerMayEdit(_ context.Context, user User, post Post) (policy.Verdict, error) {
+func ownerMayEdit(_ context.Context, user User, post Post) (rule.Verdict, error) {
     switch {
     case user.TenantID != post.TenantID:
-        return policy.Hide("other-tenant"), nil // 404: do not reveal the post
+        return rule.Hide("other-tenant"), nil // 404: do not reveal the post
     case user.ID != post.OwnerID:
-        return policy.Forbid("not-owner"), nil  // 403
+        return rule.Forbid("not-owner"), nil  // 403
     default:
-        return policy.Allow(), nil
+        return rule.Allow(), nil
     }
 }
 
-err := policy.Check(ctx, currentUser, loadedPost, ownerMayEdit)
-var denial *policy.Denial
+err := rule.Check(ctx, currentUser, loadedPost, ownerMayEdit)
+var denial *rule.Denial
 switch {
+case errors.As(err, &denial) && denial.Status == rule.NotFound:
+    renderNotFound(writer, request) // the same response as a missing post
+    return
 case errors.As(err, &denial):
-    http.Error(writer, http.StatusText(denial.HTTPStatus()), denial.HTTPStatus())
+    renderForbidden(writer, request)
     return
 case err != nil:
     http.Error(writer, "authorization failed", http.StatusInternalServerError)
@@ -79,9 +82,16 @@ case err != nil:
 }
 ```
 
-Only an explicit `policy.Allow()` grants; the zero `Verdict` is a 403 denial.
-A rule error or panic fails closed with `policy.ErrRuleFailed`, without its
-text. The same trust rules apply: pass the authenticated subject and the
+Only an explicit `rule.Allow()` grants; the zero `Verdict` is a 403 denial.
+A rule error or panic fails closed with `rule.ErrRuleFailed`, without its
+text, and a context that ends while the rule runs refuses even an `Allow`.
+
+A `Hide` denial exists so the subject cannot learn the resource exists. Render
+it byte for byte like the application's real not-found response for a missing
+resource: the same status, body, headers and content type. Any difference,
+such as a different error message, reveals the resource. Never send
+`Denial.Error()` or the denial reason to clients; they are diagnostics for
+logs. The same trust rules apply: pass the authenticated subject and the
 resource loaded from the authoritative store, never values from the request
 body. `authorization.EvaluatorFunc` and `authorization.AuthorizerFunc` adapt a
 function to the `Evaluator` and `Authorizer` interfaces when a one-rule policy

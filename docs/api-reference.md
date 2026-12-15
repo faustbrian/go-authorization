@@ -26,6 +26,25 @@ field and method; the checked-in API baseline detects incompatible changes.
   priority-order semantics independently of the engine.
 - `NewInstrumented` decorates an authorizer with failure-isolated decision
   events.
+- `EvaluatorFunc` and `AuthorizerFunc` adapt functions to `Evaluator` and
+  `Authorizer`. Calling a nil one returns `ErrNilFunction` instead of
+  panicking; inside a snapshot, Engine reports it as an evaluation failure.
+
+## One-function rules
+
+`github.com/faustbrian/go-authorization/v4/rule` runs an application rule
+over a typed subject and resource without a snapshot or model:
+
+- `Check(ctx, subject, resource, rule)` returns nil only when the rule returns
+  `Allow()`. The zero `Verdict` refuses.
+- `Forbid(reason)` and `Hide(reason)` return a `*Denial` whose `HTTPStatus()`
+  is 403 or 404; it unwraps to `ErrDenied`, and its `Error()` text is fixed and
+  omits the reason.
+- A rule error or panic is `ErrRuleFailed`, without the rule's text; only a
+  cancellation or deadline identity is kept. A nil context or rule is
+  `ErrInvalidCheck`. A context that has ended before or while the rule runs
+  returns its error, even when the rule allowed.
+- Check uses no Engine, snapshot or audit events.
 
 Errors are stable sentinels or typed wrappers. `ValidationError` identifies the
 invalid field. `PolicyEvaluationError` identifies the failed policy, redacts
