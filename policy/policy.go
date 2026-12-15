@@ -6,6 +6,8 @@
 // Synchronizer owns polling only while Run executes under the caller's context.
 // Revisions/metadata are trusted source declarations; no whole-process parser,
 // callback, string-byte or distributed freshness guarantee is implied.
+// Check separately runs one-function application rules over typed values and
+// returns a typed Denial; it uses no manifest, snapshot or Engine.
 package policy
 
 import (

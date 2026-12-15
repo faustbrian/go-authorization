@@ -49,6 +49,44 @@ the authenticated internal subject ID with the authoritative resource owner.
 When ownership is also a domain invariant, load and validate the resource before
 constructing the request.
 
+## One-function rules
+
+When a check is one comparison of typed values, such as "the owner may edit",
+write it as a function and run it with `policy.Check`. No snapshot or model is
+needed:
+
+```go
+func ownerMayEdit(_ context.Context, user User, post Post) (policy.Verdict, error) {
+    switch {
+    case user.TenantID != post.TenantID:
+        return policy.Hide("other-tenant"), nil // 404: do not reveal the post
+    case user.ID != post.OwnerID:
+        return policy.Forbid("not-owner"), nil  // 403
+    default:
+        return policy.Allow(), nil
+    }
+}
+
+err := policy.Check(ctx, currentUser, loadedPost, ownerMayEdit)
+var denial *policy.Denial
+switch {
+case errors.As(err, &denial):
+    http.Error(writer, http.StatusText(denial.HTTPStatus()), denial.HTTPStatus())
+    return
+case err != nil:
+    http.Error(writer, "authorization failed", http.StatusInternalServerError)
+    return
+}
+```
+
+Only an explicit `policy.Allow()` grants; the zero `Verdict` is a 403 denial.
+A rule error or panic fails closed with `policy.ErrRuleFailed`, without its
+text. The same trust rules apply: pass the authenticated subject and the
+resource loaded from the authoritative store, never values from the request
+body. `authorization.EvaluatorFunc` and `authorization.AuthorizerFunc` adapt a
+function to the `Evaluator` and `Authorizer` interfaces when a one-rule policy
+belongs in a snapshot or a transport adapter.
+
 ## Explicit deny
 
 Use explicit deny for suspension, legal hold, high-risk operations, and narrow

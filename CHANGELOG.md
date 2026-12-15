@@ -9,6 +9,13 @@ versioning for its Go API and portable policy format.
 
 ### Added
 
+- `policy.Check` runs a one-function rule over a typed subject and resource.
+  A refusal is a `*policy.Denial` whose status maps to 403 (`Forbid`) or 404
+  (`Hide`); only an explicit `Allow` grants, and rule errors or panics fail
+  closed with `ErrRuleFailed`.
+- `EvaluatorFunc` and `AuthorizerFunc` adapt functions to `Evaluator` and
+  `Authorizer`; a nil function returns `ErrNilFunction` instead of panicking.
+
 - Add an opt-in Valkey projection with exact scoped epoch advancement. A lost
   floor or stale fill cannot make a prior payload visible through a newer epoch.
 - Expose the configured projection digest without network I/O so lifecycle
