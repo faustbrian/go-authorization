@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog, and this project follows semantic
 versioning for its Go API and portable policy format.
 
-## Unreleased
+## 4.1.0 - 2026-12-15
 
 ### Added
 
