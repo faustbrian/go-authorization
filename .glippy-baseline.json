@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "abac/conditions.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "94ee19a60ac3a317646fe08f699ea7b0ee593bde4e560e5df1ee0829283c9494",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "adapters/http/behavior_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "1e2d199292609885a68f2dc682c41ca7094d65e5bef13854cd9624666b732347",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "adapters/http/behavior_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "98bda296afd63bcb6a86a0b8d24319e96f6101ae631b444728389dfa0109cea5",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "adapters/http/behavior_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "a5d5d5c25b6607493cd0070943742347b8e563fa0df6d1f2364174bc6924ddff",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "adapters/http/behavior_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "d2ae6e25cbdaf587e1bdcc754e9c3da89ea8ea50e5d542c156aa84c7f4643ff3",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "adapters/http/http_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "3f1cf8a196a4e6b67f344de7c0c8a0853efb6e29ce8863f8578f55ef1a2ff5e1",
+      "count": 3
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "adapters/otel/otel.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "6cbf51facc1542a74c7660bfe64208aa68678883ca108d3712f9163869f197a9",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "attribute.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "9b165d7779091f84d05e18609fdfb22696b3bfa72b3143a5db2541725ff6150a",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "authorizationtest/authorizationtest_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "696185c1b4eea23677afb329ebf6058298076aa09295eeadb02fdf954a559611",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "decision_service_example_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "f938429fbd396a1f117759c6fa2d8a45201e8fcfdddcc9201ce5bc0bc3e4e81e",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "decision_service_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "da8a93c3f7385b272f166808074dd280df90680673e77a33ab8bda955523b507",
+      "count": 3
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "instrumentation.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "bdffee877b932fa897a84df4f1e3b8fda0a81d1e10e768198bde5de3b2796ca5",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "policy/benchmark_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "a41dd180bb7dbc63c1e1cde24828a65478f7357ca883e1a61b226eba391a153e",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "policy/compatibility_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "50a235307238118ff6c0f3708ad949f16c460d85dea186cf24bf3d5b90863baf",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "policy/compiler_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "2361cd49b063c11da8972d580440c540f7189ade461b06e080ad30488c4d68f8",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "policy/compiler_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "4b3f00c5048f5723c3baaaea95c8f9dc6a16dad04f1200439ed1fb90f4f4b9f8",
+      "count": 2
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "policy/compiler_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "5a82eea6901526a24ee492d80d003aa9dadb4de28e868893f38f306da0c22407",
+      "count": 3
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "policy/compiler_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "f912bc087c1706551f61303959ca9c6275819e91aed796057ab7f29e687d8708",
+      "count": 5
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "policy/synchronizer_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "004b9c000013dcfb03556de88266d28b2b6ca25114ff18e61338dff403a195b1",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "policy/synchronizer_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "38389f84867438bed66c1d0dc3a97f237d5df8cc8e8eee5c918d60183279935f",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "postgres/authority.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "ab63be24ec739e50b372613d1cec4195b3a104de97604f4377c28f9d8e2a9f73",
+      "count": 1
+    },
+    {
+      "rule_id": "defer-in-loop",
+      "path": "postgres/authority_integration_test.go",
+      "message_key": "defer-in-loop",
+      "source_fingerprint": "a53e334aee14c0ecb5fbb168ab12a46a5e87029f6f581b053df132a9720bd951",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "rbac/rbac.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "f6231a119c1bf2d3775334f21b412206c64f3e23dac4a02b5fceae9bd71c240f",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "valkey/scoped_epoch_projection.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "6a4083674e54456797992f2e9ba8f14059f65f83a358a00df84214b4ae15173a",
+      "count": 1
+    },
+    {
+      "rule_id": "suspicious-range",
+      "path": "valkey/scoped_epoch_projection_test.go",
+      "message_key": "range-value-copy-mutation",
+      "source_fingerprint": "b252d9384fcad56aa7b3d2e98e9593e23256b6b01140c99c12ce369834020a0f",
+      "count": 1
+    }
+  ]
+}
