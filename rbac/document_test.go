@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
+	authorization "github.com/faustbrian/go-authorization/v5"
 )
 
 func TestDocumentDecodeEncodeAndEvaluate(t *testing.T) {

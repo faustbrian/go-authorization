@@ -9,7 +9,7 @@ import (
 	"io"
 	"time"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
+	authorization "github.com/faustbrian/go-authorization/v5"
 )
 
 var (

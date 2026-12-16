@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	store "github.com/faustbrian/go-authorization/v4/postgres"
+	store "github.com/faustbrian/go-authorization/v5/postgres"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"

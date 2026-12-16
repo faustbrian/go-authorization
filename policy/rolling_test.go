@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
+	authorization "github.com/faustbrian/go-authorization/v5"
 )
 
 func TestRollingDeploymentConvergesOnOneRevision(t *testing.T) {

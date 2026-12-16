@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"log"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
-	"github.com/faustbrian/go-authorization/v4/abac"
-	"github.com/faustbrian/go-authorization/v4/acl"
-	"github.com/faustbrian/go-authorization/v4/rbac"
+	authorization "github.com/faustbrian/go-authorization/v5"
+	"github.com/faustbrian/go-authorization/v5/abac"
+	"github.com/faustbrian/go-authorization/v5/acl"
+	"github.com/faustbrian/go-authorization/v5/rbac"
 )
 
 func main() {

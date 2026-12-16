@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
-	authorizationcache "github.com/faustbrian/go-authorization/v4/adapters/cache"
-	authorizationhttp "github.com/faustbrian/go-authorization/v4/adapters/http"
-	authorizationjsonrpc "github.com/faustbrian/go-authorization/v4/adapters/jsonrpc"
-	authorizationotel "github.com/faustbrian/go-authorization/v4/adapters/otel"
-	authorizationslog "github.com/faustbrian/go-authorization/v4/adapters/slog"
-	"github.com/faustbrian/go-authorization/v4/policy"
+	authorization "github.com/faustbrian/go-authorization/v5"
+	authorizationcache "github.com/faustbrian/go-authorization/v5/adapters/cache"
+	authorizationhttp "github.com/faustbrian/go-authorization/v5/adapters/http"
+	authorizationjsonrpc "github.com/faustbrian/go-authorization/v5/adapters/jsonrpc"
+	authorizationotel "github.com/faustbrian/go-authorization/v5/adapters/otel"
+	authorizationslog "github.com/faustbrian/go-authorization/v5/adapters/slog"
+	"github.com/faustbrian/go-authorization/v5/policy"
 	cache "github.com/faustbrian/go-cache/v4"
 )
 
@@ -58,20 +58,20 @@ func TestSuccessorAdaptersExposeTargetOrientedNamedIdentities(t *testing.T) {
 		value any
 		path  string
 	}{
-		{authorizationcache.ManifestCodec{}, "github.com/faustbrian/go-authorization/v4/adapters/cache"},
-		{authorizationcache.RevisionKeyEncoder{}, "github.com/faustbrian/go-authorization/v4/adapters/cache"},
-		{authorizationcache.Config{}, "github.com/faustbrian/go-authorization/v4/adapters/cache"},
-		{(*authorizationhttp.Authorizer)(nil), "github.com/faustbrian/go-authorization/v4/adapters/http"},
-		{authorizationhttp.RequestMapper(nil), "github.com/faustbrian/go-authorization/v4/adapters/http"},
-		{authorizationhttp.Option(nil), "github.com/faustbrian/go-authorization/v4/adapters/http"},
-		{authorizationslog.Instrumenter{}, "github.com/faustbrian/go-authorization/v4/adapters/slog"},
-		{authorizationotel.Config{}, "github.com/faustbrian/go-authorization/v4/adapters/otel"},
-		{authorizationotel.Instrumenter{}, "github.com/faustbrian/go-authorization/v4/adapters/otel"},
-		{(*authorizationjsonrpc.Authorizer)(nil), "github.com/faustbrian/go-authorization/v4/adapters/jsonrpc"},
-		{authorizationjsonrpc.RequestMapper(nil), "github.com/faustbrian/go-authorization/v4/adapters/jsonrpc"},
-		{authorizationjsonrpc.DeniedError(nil), "github.com/faustbrian/go-authorization/v4/adapters/jsonrpc"},
-		{authorizationjsonrpc.ErrorMapper(nil), "github.com/faustbrian/go-authorization/v4/adapters/jsonrpc"},
-		{authorizationjsonrpc.Option(nil), "github.com/faustbrian/go-authorization/v4/adapters/jsonrpc"},
+		{authorizationcache.ManifestCodec{}, "github.com/faustbrian/go-authorization/v5/adapters/cache"},
+		{authorizationcache.RevisionKeyEncoder{}, "github.com/faustbrian/go-authorization/v5/adapters/cache"},
+		{authorizationcache.Config{}, "github.com/faustbrian/go-authorization/v5/adapters/cache"},
+		{(*authorizationhttp.Authorizer)(nil), "github.com/faustbrian/go-authorization/v5/adapters/http"},
+		{authorizationhttp.RequestMapper(nil), "github.com/faustbrian/go-authorization/v5/adapters/http"},
+		{authorizationhttp.Option(nil), "github.com/faustbrian/go-authorization/v5/adapters/http"},
+		{authorizationslog.Instrumenter{}, "github.com/faustbrian/go-authorization/v5/adapters/slog"},
+		{authorizationotel.Config{}, "github.com/faustbrian/go-authorization/v5/adapters/otel"},
+		{authorizationotel.Instrumenter{}, "github.com/faustbrian/go-authorization/v5/adapters/otel"},
+		{(*authorizationjsonrpc.Authorizer)(nil), "github.com/faustbrian/go-authorization/v5/adapters/jsonrpc"},
+		{authorizationjsonrpc.RequestMapper(nil), "github.com/faustbrian/go-authorization/v5/adapters/jsonrpc"},
+		{authorizationjsonrpc.DeniedError(nil), "github.com/faustbrian/go-authorization/v5/adapters/jsonrpc"},
+		{authorizationjsonrpc.ErrorMapper(nil), "github.com/faustbrian/go-authorization/v5/adapters/jsonrpc"},
+		{authorizationjsonrpc.Option(nil), "github.com/faustbrian/go-authorization/v5/adapters/jsonrpc"},
 	}
 	for _, test := range tests {
 		typeOf := reflect.TypeOf(test.value)

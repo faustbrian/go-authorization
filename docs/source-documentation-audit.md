@@ -78,7 +78,7 @@ Observation schemas omit dedicated request fields, not arbitrary secret-bearing
 IDs/reasons/raw causes. Count caps do not bound text; direct slog callbacks are
 repeatable and OTel completion is once-only, not durable delivery. SDK panic before
 End and authorizer panic before finish can leave observations incomplete. OTel
-v1.47.0, cache/v4, JSON-RPC v1.1.1, migrations/v4, pgx v5.11.0 and Valkey v1.0.78
+v1.47.0, cache/v4, JSON-RPC v1.1.1, migrations/v5, pgx v5.11.0 and Valkey v1.0.78
 remain exact existing dependencies, not newly qualified integrations. Lint
 directives remain intact.
 
@@ -104,7 +104,7 @@ scoped behavioral decision; this pass documents those observable limitations.
 
 Use git ls-files '*.go' '*go.mod' '*go.sum', modules.json/packages.json, package
 and declaration/marker scans, .golib.yaml and scripts/check-api.sh/Make/CI.
-Root is github.com/faustbrian/go-authorization/v4; nested test module is
+Root is github.com/faustbrian/go-authorization/v5; nested test module is
  github.com/faustbrian/go-authorization/integration/contracts. Both minimums
 are Go 1.27.0; repository verification pins 1.27.3. All paths are below.
 

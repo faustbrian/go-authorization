@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
-	canonical "github.com/faustbrian/go-authorization/v4/adapters/jsonrpc"
+	authorization "github.com/faustbrian/go-authorization/v5"
+	canonical "github.com/faustbrian/go-authorization/v5/adapters/jsonrpc"
 	jsonrpc "github.com/faustbrian/go-jsonrpc"
 )
 

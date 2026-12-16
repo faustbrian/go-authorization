@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
-	"github.com/faustbrian/go-authorization/v4/policy"
+	authorization "github.com/faustbrian/go-authorization/v5"
+	"github.com/faustbrian/go-authorization/v5/policy"
 	cache "github.com/faustbrian/go-cache/v4"
 	memory "github.com/faustbrian/go-cache/v4/adapters/memory"
 )
