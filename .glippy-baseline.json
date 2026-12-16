@@ -2,6 +2,13 @@
   "schema_version": 2,
   "entries": [
     {
+      "rule_id": "context/no-stored-context",
+      "path": "abac/abac.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "08683d880452a4cb9c634612a5fb75b4ef9deae6a3a301d13329f82c5823c54a",
+      "count": 1
+    },
+    {
       "rule_id": "missing-enum-switch-case",
       "path": "abac/conditions.go",
       "message_key": "missing-cases",
@@ -51,10 +58,24 @@
       "count": 1
     },
     {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "attribute.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "aafd4363afd8704a6d8f109ab90c1d05aa0fd53c58bde612ed0b72dd9e92f978",
+      "count": 1
+    },
+    {
       "rule_id": "missing-enum-switch-case",
       "path": "attribute.go",
       "message_key": "missing-cases",
       "source_fingerprint": "9b165d7779091f84d05e18609fdfb22696b3bfa72b3143a5db2541725ff6150a",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "authorizationtest/authorizationtest.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "8c7a3d7409a083434b884c0f9ec1ea7f63538cd1e41388fb4f57a185426019c8",
       "count": 1
     },
     {
@@ -77,6 +98,20 @@
       "message_key": "nil-method-call",
       "source_fingerprint": "da8a93c3f7385b272f166808074dd280df90680673e77a33ab8bda955523b507",
       "count": 3
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "examples/tenant_documents/main.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "55f8d7b59799085fb05a85b0e4cab8f2c92fabde83009292d70baf7f4a9dda04",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/tenant_documents/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "396a682128610b325b844e7357a5efe119c65002a9ded721a3da472824951da2",
+      "count": 6
     },
     {
       "rule_id": "missing-enum-switch-case",
