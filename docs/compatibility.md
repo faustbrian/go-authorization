@@ -16,8 +16,10 @@ same version, name, transaction mode, SQL and checksum, so ledgers written by
 go-migrations v4 runners stay valid without alignment. Replace `/v4` with
 `/v5` in authorization imports and `go-migrations/v4` with `/v5` together, and
 run go-migrations v5 from a dedicated `*pgxpool.Pool`. Nothing else in the API
-changes. The non-releasable `integration/contracts` module keeps consuming the
-published v4 release until v5 is published.
+changes. v4 and v5 deployments read and write the same PostgreSQL tables with
+the same schema, so they can run side by side during a rolling upgrade. The
+non-releasable `integration/contracts` module keeps consuming the published v4
+release until v5 is published.
 
 The v4 release uses `github.com/faustbrian/go-authorization/v4`. It removes
 the `authcache`, `authhttp`, `httpauth`, `authlog`, `authotel` and `authrpc`

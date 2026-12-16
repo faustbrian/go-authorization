@@ -14,7 +14,7 @@ runs from a dedicated caller-owned `*pgxpool.Pool` and reads the ledger that
 v4 runners wrote, so v4 history continues without alignment. Deployments still
 on go-migrations v2 must complete the
 [ledger name upgrade](https://github.com/faustbrian/go-migrations/blob/v4.0.0/docs/operations.md#ledger-name-upgrade) before the first v4
-run; otherwise the runner sees no history and replays version 1 against
+or v5 run; otherwise the runner sees no history and replays version 1 against
 existing tables.
 
 ```go

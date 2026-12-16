@@ -19,6 +19,8 @@ versioning for its Go API and portable policy format.
   `github.com/faustbrian/go-migrations/v4` with `/v5` in imports, and build the
   go-migrations backend from a dedicated `*pgxpool.Pool`. No other API
   changes.
+- v4 and v5 deployments share the same PostgreSQL tables and schema, so they
+  can run side by side during a rolling upgrade.
 
 ## 4.1.0 - 2026-12-15
 
