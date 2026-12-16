@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/faustbrian/go-authorization/v4/rule"
+	"github.com/faustbrian/go-authorization/v5/rule"
 )
 
 func ExampleCheck() {

@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"sync"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
+	authorization "github.com/faustbrian/go-authorization/v5"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/metric"

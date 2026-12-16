@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
+	authorization "github.com/faustbrian/go-authorization/v5"
 )
 
 func TestHandlerAllowsAndExposesDecision(t *testing.T) {

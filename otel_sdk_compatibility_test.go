@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
-	canonical "github.com/faustbrian/go-authorization/v4/adapters/otel"
+	authorization "github.com/faustbrian/go-authorization/v5"
+	canonical "github.com/faustbrian/go-authorization/v5/adapters/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/metric"

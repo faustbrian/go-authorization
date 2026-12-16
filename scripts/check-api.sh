@@ -11,7 +11,7 @@ run_apidiff() {
     fi
 }
 
-module="github.com/faustbrian/go-authorization/v4"
+module="github.com/faustbrian/go-authorization/v5"
 baseline="api/authorization.txt"
 current="$(mktemp)"
 report="$(mktemp)"

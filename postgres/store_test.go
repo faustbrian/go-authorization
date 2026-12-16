@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
-	"github.com/faustbrian/go-authorization/v4/policy"
-	migrations "github.com/faustbrian/go-migrations/v4"
+	authorization "github.com/faustbrian/go-authorization/v5"
+	"github.com/faustbrian/go-authorization/v5/policy"
+	migrations "github.com/faustbrian/go-migrations/v5"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )

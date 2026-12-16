@@ -1,11 +1,11 @@
-module github.com/faustbrian/go-authorization/v4
+module github.com/faustbrian/go-authorization/v5
 
 go 1.27.0
 
 require (
 	github.com/faustbrian/go-cache/v4 v4.2.0
 	github.com/faustbrian/go-jsonrpc v1.1.3
-	github.com/faustbrian/go-migrations/v4 v4.0.1
+	github.com/faustbrian/go-migrations/v5 v5.0.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/valkey-io/valkey-go v1.0.80
 	github.com/valkey-io/valkey-go/mock v1.0.80

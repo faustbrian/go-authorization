@@ -12,7 +12,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
+	authorization "github.com/faustbrian/go-authorization/v5"
 	jsonrpc "github.com/faustbrian/go-jsonrpc"
 )
 

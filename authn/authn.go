@@ -15,7 +15,7 @@ import (
 	"strconv"
 	"time"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
+	authorization "github.com/faustbrian/go-authorization/v5"
 )
 
 const defaultMaxGroups = 100

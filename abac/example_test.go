@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
-	"github.com/faustbrian/go-authorization/v4/abac"
+	authorization "github.com/faustbrian/go-authorization/v5"
+	"github.com/faustbrian/go-authorization/v5/abac"
 )
 
 func Example() {

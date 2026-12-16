@@ -3,7 +3,7 @@ package rbac
 import (
 	"sync"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
+	authorization "github.com/faustbrian/go-authorization/v5"
 )
 
 // Manager provides synchronized in-memory assignment administration. Each

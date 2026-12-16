@@ -5,7 +5,7 @@
 [![Coverage](https://img.shields.io/badge/coverage-risk_selected-blue)](CONTRIBUTING.md#verification)
 [![Mutation](https://img.shields.io/badge/mutation-optional_local%2Fselected_scheduled-blue)](CONTRIBUTING.md#verification)
 [![Documentation](https://img.shields.io/badge/docs-checked_in_CI-blue)](docs/)
-[![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-authorization/v4.svg)](https://pkg.go.dev/github.com/faustbrian/go-authorization/v4)
+[![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-authorization/v5.svg)](https://pkg.go.dev/github.com/faustbrian/go-authorization/v5)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-authorization?sort=semver)](https://github.com/faustbrian/go-authorization/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

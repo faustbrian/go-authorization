@@ -10,7 +10,7 @@ import (
 	"errors"
 	"log/slog"
 
-	authorization "github.com/faustbrian/go-authorization/v4"
+	authorization "github.com/faustbrian/go-authorization/v5"
 )
 
 // ErrNilLogger reports that New received no logger.

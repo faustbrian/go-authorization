@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog, and this project follows semantic
 versioning for its Go API and portable policy format.
 
+## Unreleased
+
+### Changed
+
+- Move the module to `github.com/faustbrian/go-authorization/v5` and adopt
+  `go-migrations/v5`. `postgres.GoMigration` and
+  `postgres.AuthorityGoMigration` return v5 migrations with the same version,
+  name, transaction mode, SQL and checksum, so ledgers written by go-migrations
+  v4 runners stay valid. This is a major release because those exported
+  signatures now name the v5 type. Migration: replace
+  `github.com/faustbrian/go-authorization/v4` with `/v5` and
+  `github.com/faustbrian/go-migrations/v4` with `/v5` in imports, and build the
+  go-migrations backend from a dedicated `*pgxpool.Pool`. No other API
+  changes.
+
 ## 4.1.0 - 2026-12-15
 
 ### Added

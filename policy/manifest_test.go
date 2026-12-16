@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/faustbrian/go-authorization/v4/policy"
+	"github.com/faustbrian/go-authorization/v5/policy"
 )
 
 func TestManifestRoundTripsStrictHumanReadableJSON(t *testing.T) {
