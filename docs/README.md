@@ -1,6 +1,6 @@
 # Documentation
 
-[Repository entry](../README.md) · [Versioned ecosystem](https://github.com/faustbrian/go-library-tools/tree/531e4db50fd81a7201257a7b488a0cf22d333aca/docs/ecosystem)
+[Repository entry](../README.md)
 
 Start with [model selection](model-selection.md), then use the five-minute
 [ACL](quickstart-acl.md), [RBAC](quickstart-rbac.md), or

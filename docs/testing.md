@@ -52,13 +52,8 @@ of internal errors into allows and loss of cancellation behavior.
 
 ## Mutation testing
 
-For an optional package-local experiment, run
-`golib mutation --module . --package rbac`. Mutation is not required for ordinary
-edits or pull requests. `golib mutation --module .` runs the selected full
-mutation contract for this module. It requires exact 100 percent efficacy and
-mutant coverage, a nonempty
-report, and `KILLED` status for every viable mutant. Lived, uncovered,
-timed-out, malformed, missing, or unclassified results fail the gate.
+Mutation testing is an optional local experiment, not required for ordinary
+edits or pull requests. CI does not run it.
 
 Choose the next guide in the [documentation index](README.md)
 or return to the [repository entry](../README.md) for installation and ownership.

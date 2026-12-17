@@ -6,8 +6,8 @@
 
 The module follows semantic versioning. Exported removals, incompatible type or
 method changes, and material semantic changes require the corresponding major
-version decision. `./scripts/check-api.sh` compares the current module with the
-checked-in API baseline.
+version decision. CI compares the module's exported API with the pull
+request's base using apidiff.
 
 The v5 release uses `github.com/faustbrian/go-authorization/v5` and moves to
 `github.com/faustbrian/go-migrations/v5`. `postgres.GoMigration` and

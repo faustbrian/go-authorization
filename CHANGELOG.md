@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog, and this project follows semantic
 versioning for its Go API and portable policy format.
 
+## Unreleased
+
+### Changed
+
+- Run CI with this repository's own `scripts/check.sh` and standard tools
+  pinned in `tools/go.mod`: `go vet`, race-enabled tests, glippy, govulncheck,
+  gosec, gitleaks and apidiff, with PostgreSQL and Valkey as service
+  containers. The repository no longer depends on go-library-tools;
+  `.golib.yaml`, `modules.json`, `packages.json`, the Makefiles, the cspell
+  setup, the API baseline and `scripts/check-api.sh`, and the `.verification`
+  evidence are removed.
+
 ## 5.0.0 - 2026-12-16
 
 ### Changed
