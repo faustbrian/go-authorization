@@ -4,7 +4,7 @@
 
 1. Read [`AGENTS.md`](AGENTS.md) and the affected package's docs.
 2. Run the focused Go tests for the affected package.
-3. Identify owned dependencies and reverse dependants in `modules.json`.
+3. Identify dependants among this repository's modules (`.`, `integration/contracts`).
 4. Preserve unrelated work and generated/corpus provenance.
 
 ## Changes
@@ -24,8 +24,8 @@ the affected stable decision entries, and complete the Specification Decisions
 section of the pull request template. An unresolved interpretation or stale
 source pin is release-blocking; peer behavior cannot silently select policy.
 
-Selected full and release mutation gates must finish with zero surviving viable
-mutants; mutation is not a prerequisite for ordinary edits or pull requests.
+Mutation testing is optional and local, not a prerequisite for ordinary edits
+or pull requests.
 
 Do not add package-local workflows, permanent replacements, machine-specific
 paths, bypass flags, broad mutation exclusions, or aggregate quality metrics
@@ -33,8 +33,9 @@ that hide a failing package.
 
 ## Verification
 
-Use Go 1.27.3 from this standalone repository; no sibling checkout or ecosystem
-goal ledger is required. Start with deterministic tests (including fuzz seeds):
+Use the Go version in `.go-version` from this standalone repository; no
+sibling checkout is required. Start with deterministic tests (including fuzz
+seeds):
 
 ```bash
 GOWORK=off go test ./...
@@ -44,18 +45,16 @@ GOWORK=off go test ./policy -run '^$' -fuzz '^FuzzDecode$' -fuzztime=2s -timeout
 The second command is an explicit active fuzz smoke for the changed parser.
 Choose the actual affected package and native fuzz target for other changes.
 
-Install the exact published `golib` release declared by `.golib.yaml`, without
-building it from source. CI verifies that release automatically. Ordinary routes:
+`scripts/check.sh` runs the same checks as CI for the root module and
+`integration/contracts`: `go vet`, `go test` (with `-race` for the root
+module), the glippy lint configured in `.glippy.toml`, govulncheck and gosec.
+Tool versions are pinned in `tools/go.mod`, so the Go toolchain is the only
+prerequisite. Run one step with `scripts/check.sh test` (or `vet`, `lint`,
+`vuln`, `gosec`). `API_BASE=<commit> scripts/check.sh api` fails on
+incompatible root-module API changes since that commit; CI runs it against
+the pull request's base. CI provides PostgreSQL and Valkey service containers
+and runs a short fuzz smoke for each decoder fuzz target.
 
-```bash
-make check
-make ci
-```
-
-Both routes are bounded across the catalog's two modules, retaining PostgreSQL
-and Valkey prerequisites and the selected snapshot race tests. Base-free local
-checks run deterministic fuzz seeds/corpus, not active fuzz campaigns;
-changed-source CI selects bounded active smoke for affected fuzz targets.
 Direct backend tests use `POSTGRES_URL` and `VALKEY_ADDRESS` and skip when absent.
 The `integration/contracts` module intentionally checks its existing public
 compatibility bindings; run it directly with:
@@ -64,31 +63,17 @@ compatibility bindings; run it directly with:
 (cd integration/contracts && GOWORK=off go test -mod=readonly ./...)
 ```
 
-Optional focused mutation and explicit full/API/release qualification:
+Report unavailable or failing commands; partial results are not release-ready.
 
-```bash
-golib mutation --module . --package rbac
-make check-full
-golib api check
-golib release dry-run --module .
-```
-
-`check-full` retains the original coverage, mutation, fuzz, benchmark and
-compatibility campaigns. Release rehearsals are available locally, not only in
-CI. Report unavailable or failing commands; partial results are not release-ready.
+glippy accepts the existing findings recorded in each module's
+`.glippy-baseline.json`; new findings fail. Fix a finding, or suppress it
+inline with `//glippy:ignore <rule> <reason>`. Secret scanning runs gitleaks
+with `.gitleaks.toml`; reviewed false positives go in `.gitleaksignore` as
+exact finding fingerprints.
 
 ## Adding A Module
 
 Follow [repository structure policy](AGENTS.md#repository-structure). New modules
-require an explicit purpose, ownership boundary, dependency review, package
-catalog entry, full quality gates, documentation, changelog, license, security
-policy, compatibility plan, and release dry-run.
-
-## Source Documentation
-
-Install the checksum-pinned public verifier declared in `.golib.yaml`.
-`make source-docs-check` validates objective Go comment, marker, link and
-generated-producer structure; `make check`, `make check-full` and `make ci`
-require it before their existing checks. Shared CI runs the same strict
-contract and includes its result in Required. This is structural enforcement,
-not a substitute for source-truth review or behavioral verification.
+require an explicit purpose, ownership boundary, dependency review, full
+quality gates, documentation, changelog, license, security policy and
+compatibility plan.

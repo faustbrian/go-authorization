@@ -1,6 +1,6 @@
 # Documentation
 
-[Repository entry](../README.md) · [Versioned ecosystem](https://github.com/faustbrian/go-library-tools/tree/531e4db50fd81a7201257a7b488a0cf22d333aca/docs/ecosystem)
+[Repository entry](../README.md)
 
 Start with [model selection](model-selection.md), then use the five-minute
 [ACL](quickstart-acl.md), [RBAC](quickstart-rbac.md), or
@@ -62,7 +62,6 @@ The root [README](../README.md), [security policy](../SECURITY.md),
 - [Five-minute ACL quickstart](quickstart-acl.md) — `docs/quickstart-acl.md`
 - [Five-minute RBAC quickstart](quickstart-rbac.md) — `docs/quickstart-rbac.md`
 - [Security model](security.md) — `docs/security.md`
-- [Source documentation audit](source-documentation-audit.md) — `docs/source-documentation-audit.md`
 - [Authorization testing](testing.md) — `docs/testing.md`
 - [Threat model](threat-model.md) — `docs/threat-model.md`
 - [Valkey invalidation](valkey.md) — `docs/valkey.md`

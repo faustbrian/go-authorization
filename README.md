@@ -2,9 +2,6 @@
 
 [![CI](https://github.com/faustbrian/go-authorization/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-authorization/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-authorization/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-risk_selected-blue)](CONTRIBUTING.md#verification)
-[![Mutation](https://img.shields.io/badge/mutation-optional_local%2Fselected_scheduled-blue)](CONTRIBUTING.md#verification)
-[![Documentation](https://img.shields.io/badge/docs-checked_in_CI-blue)](docs/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-authorization/v5.svg)](https://pkg.go.dev/github.com/faustbrian/go-authorization/v5)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-authorization?sort=semver)](https://github.com/faustbrian/go-authorization/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
@@ -84,17 +81,9 @@ checks are documented in [authorization testing](docs/testing.md).
 Default resource bounds, the benchmark matrix, reference measurements, and
 scaling guidance are documented in [performance and limits](docs/performance.md).
 
-For ecosystem-wide construction, ownership, lifecycle, and composition
-guidance, see the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/tree/531e4db50fd81a7201257a7b488a0cf22d333aca/docs/ecosystem)
-and its [Service edge family](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/design-language.md#package-families-and-selection).
-
-Use Go 1.27.3 for development and start with `GOWORK=off go test ./...`.
-Install the public `golib` release declared in `.golib.yaml` without building
-it from source. `make check`/`make ci` run bounded checks across both catalog
-modules, retaining PostgreSQL and Valkey prerequisites plus a selected
-snapshot-consistency race. Base-free checks run fuzz seeds/corpus, not active
-campaigns; `make check-full` retains the original full contract.
-Direct integration tests run when
+Use the Go version in `.go-version` for development and start with
+`GOWORK=off go test ./...`. `scripts/check.sh` runs the same checks as CI for
+both modules. Direct integration tests run when
 `POSTGRES_URL` or `VALKEY_ADDRESS` is configured and otherwise skip without
 contacting local services.
 
@@ -111,8 +100,3 @@ integration, persistence, operations, and security guidance.
 ## Documentation navigation
 
 [Complete documentation map](docs/README.md#complete-documentation-map) · [Current source package map](docs/package-map.md)
-
-Use the [versioned ecosystem entry](https://github.com/faustbrian/go-library-tools/tree/531e4db50fd81a7201257a7b488a0cf22d333aca/docs/ecosystem) for package
-selection. The [frozen compatibility cohort](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/compatibility-sets.md)
-is separate from current package releases and unpublished source changes.
-Adopting them does not silently update that cohort.
