@@ -9,6 +9,13 @@ versioning for its Go API and portable policy format.
 
 ### Added
 
+- Add exact administrative permission-check and user-role-set value/interface
+  contracts, copied canonical input/results, opaque keyed retry bindings and
+  separate closed redacted error unions. Unknown mutation outcomes retain their
+  original command identity for reconciliation. These additive root contracts
+  introduce no administrative store, workflow or parallel authorization engine;
+  downstream owners retain actor/tenant authority, atomic writes and migration.
+
 - Add canonical permission and statement identities, typed exact-match conditions,
   NFC-normalized versioned roles, bounded assignment/role dispositions and copied
   subject projections for identity consumers. These are additive value contracts:

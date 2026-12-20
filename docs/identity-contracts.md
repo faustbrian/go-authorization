@@ -96,6 +96,7 @@ dispositions are invalid. Validation performs no mutation or role lookup; the
 owning transaction must resolve the replacement, affect every counted reference
 and enforce tenant isolation atomically.
 
-Administrative permission-check/role-set operation contracts and versioned
-permission-statement mutation are separate subsequent profiles. These value
-contracts do not claim those administrative flows are implemented.
+The [administrative permission-check/role-set contracts](administrative-contracts.md)
+add exact storage-neutral operation values and error vocabularies. They do not
+implement administrative persistence or authenticate an administrator.
+Versioned permission-statement mutation remains a separate subsequent profile.
