@@ -7,6 +7,16 @@ versioning for its Go API and portable policy format.
 
 ## Unreleased
 
+### Added
+
+- Add canonical permission and statement identities, typed exact-match conditions,
+  NFC-normalized versioned roles, bounded assignment/role dispositions and copied
+  subject projections for identity consumers. These are additive value contracts:
+  the existing RBAC/ABAC/Engine policy authority and revision-fenced decision
+  service remain unchanged. Roles refer only to exact current statements; names
+  and wildcard-looking labels do not imply authority. See
+  [identity contracts](docs/identity-contracts.md) for admission and composition.
+
 ### Changed
 
 - Run CI with this repository's own `scripts/check.sh` and standard tools
