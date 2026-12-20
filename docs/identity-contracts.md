@@ -99,4 +99,7 @@ and enforce tenant isolation atomically.
 The [administrative permission-check/role-set contracts](administrative-contracts.md)
 add exact storage-neutral operation values and error vocabularies. They do not
 implement administrative persistence or authenticate an administrator.
-Versioned permission-statement mutation remains a separate subsequent profile.
+The [versioned permission-statement envelope](versioned-statements.md) adds
+identity-preserving value replacement with exact version admission; its durable
+mutation remains store-owned. These value contracts do not implement those
+administrative flows.

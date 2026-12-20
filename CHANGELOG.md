@@ -9,6 +9,13 @@ versioning for its Go API and portable policy format.
 
 ### Added
 
+- Add `VersionedPermissionStatement` validation, defensive cloning and immutable
+  complete-body replacement under exact expected/increasing versions. Its
+  canonical statement identity must equal the inner permission identity; ordinary
+  unversioned labels and evaluation APIs remain unchanged. Durable authorization,
+  version fencing and commit outcomes remain store-owned. See
+  [versioned statements](docs/versioned-statements.md).
+
 - Add exact administrative permission-check and user-role-set value/interface
   contracts, copied canonical input/results, opaque keyed retry bindings and
   separate closed redacted error unions. Unknown mutation outcomes retain their
