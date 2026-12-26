@@ -36,3 +36,29 @@ const authoritySchemaSQL = `CREATE TABLE authorization_subject_authorities (
  version numeric NOT NULL CHECK (version > 0 AND version <= 18446744073709551615 AND version = trunc(version)),
  PRIMARY KEY (tenant_id,policy_namespace,subject_id)
 );`
+
+// AuthoritySubjectIndexMigration adds the (tenant_id,subject_id) index that
+// EraseSubjectAuthorities needs to find a subject's epochs in every namespace
+// without scanning its tenant. Allocate a permanent version later than
+// AuthoritySchemaMigration. It builds concurrently, so run it outside a
+// transaction; drop an invalid build before retrying. No IF NOT EXISTS adopts
+// partial state, and there is no downgrade.
+func AuthoritySubjectIndexMigration(version uint) (Migration, error) {
+	if version <= 2 || uint64(version) > math.MaxInt64 {
+		return Migration{}, ErrInvalidAuthority
+	}
+	return Migration{Version: version, Name: "create_authorization_subject_authorities_subject", Up: authoritySubjectIndexSQL}, nil
+}
+
+// AuthoritySubjectIndexGoMigration adapts AuthoritySubjectIndexMigration to
+// the owned migrations library as a non-transactional step.
+func AuthoritySubjectIndexGoMigration(version uint) (migrations.Migration, error) {
+	m, err := AuthoritySubjectIndexMigration(version)
+	if err != nil {
+		return migrations.Migration{}, err
+	}
+	return migrations.NewMigration(migrations.Version(m.Version), m.Name, migrations.TransactionModeNone, m.Up, m.Down)
+}
+
+const authoritySubjectIndexSQL = `CREATE INDEX CONCURRENTLY authorization_subject_authorities_subject
+ ON authorization_subject_authorities(tenant_id,subject_id);`

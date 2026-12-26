@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -49,6 +50,40 @@ func TestIntegrationEraseSubjectAuthorities(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err = pool.Exec(ctx, migration.Up); err != nil {
+		t.Fatal(err)
+	}
+	index, err := store.AuthoritySubjectIndexMigration(3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = pool.Exec(ctx, index.Up); err != nil {
+		t.Fatal("build the subject index concurrently", err)
+	}
+	// The erasure reaches the subject through the index, not a tenant scan.
+	if _, err = pool.Exec(ctx, `INSERT INTO authorization_subject_authorities(tenant_id,policy_namespace,subject_id,version)
+ SELECT 'tenant','namespace-'||n,'filler-'||n,1 FROM generate_series(1,2000) n; ANALYZE authorization_subject_authorities`); err != nil {
+		t.Fatal(err)
+	}
+	var plan string
+	rows, err := pool.Query(ctx, `EXPLAIN (FORMAT TEXT) DELETE FROM authorization_subject_authorities WHERE tenant_id='tenant' AND subject_id='subject' RETURNING policy_namespace`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for rows.Next() {
+		var line string
+		if err := rows.Scan(&line); err != nil {
+			t.Fatal(err)
+		}
+		plan += line + "\n"
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(plan, "authorization_subject_authorities_subject") {
+		t.Fatal("erasure does not use the subject index", plan)
+	}
+	if _, err = pool.Exec(ctx, `DELETE FROM authorization_subject_authorities WHERE subject_id LIKE 'filler-%'`); err != nil {
 		t.Fatal(err)
 	}
 	if _, err = pool.Exec(ctx, `INSERT INTO authorization_subject_authorities(tenant_id,policy_namespace,subject_id,version) VALUES

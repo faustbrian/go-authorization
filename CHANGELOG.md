@@ -15,6 +15,10 @@ versioning for its Go API and portable policy format.
   reads deny and advances conflict. The owner must guarantee the subject ID
   is never initialized again, because a later `InitializeAuthority` restarts
   at epoch one.
+- Add `postgres.AuthoritySubjectIndexMigration` and its non-transactional
+  `AuthoritySubjectIndexGoMigration` adapter, a concurrent
+  `(tenant_id,subject_id)` index so `EraseSubjectAuthorities` reaches a
+  subject's epochs without scanning its tenant.
 - Add `VersionedPermissionStatement` validation, defensive cloning and immutable
   complete-body replacement under exact expected/increasing versions. Its
   canonical statement identity must equal the inner permission identity; ordinary
