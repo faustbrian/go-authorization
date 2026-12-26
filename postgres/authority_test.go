@@ -150,3 +150,45 @@ func FuzzAuthorityScope(f *testing.F) {
 		}
 	})
 }
+
+func TestEraseSubjectAuthoritiesRejectsInvalidWithoutQuery(t *testing.T) {
+	var nilQuery *authorityQueryFixture
+	q := &authorityQueryFixture{rows: &authorityRowsFixture{}}
+	var missingContext context.Context
+	for name, call := range map[string]func() (int, error){
+		"nil context": func() (int, error) {
+			return EraseSubjectAuthorities(missingContext, q, "tenant", "subject", time.Second)
+		},
+		"typed nil": func() (int, error) {
+			return EraseSubjectAuthorities(context.Background(), nilQuery, "tenant", "subject", time.Second)
+		},
+		"zero duration": func() (int, error) { return EraseSubjectAuthorities(context.Background(), q, "tenant", "subject", 0) },
+		"long duration": func() (int, error) {
+			return EraseSubjectAuthorities(context.Background(), q, "tenant", "subject", time.Minute+1)
+		},
+		"empty tenant": func() (int, error) {
+			return EraseSubjectAuthorities(context.Background(), q, "", "subject", time.Second)
+		},
+		"bad subject": func() (int, error) {
+			return EraseSubjectAuthorities(context.Background(), q, "tenant", "bad id", time.Second)
+		},
+		"long subject": func() (int, error) {
+			return EraseSubjectAuthorities(context.Background(), q, "tenant", authorization.SubjectID(strings.Repeat("x", 129)), time.Second)
+		},
+	} {
+		if n, err := call(); n != 0 || !errors.Is(err, ErrInvalidAuthority) {
+			t.Fatal(name, n, err)
+		}
+	}
+	if n, err := EraseSubjectAuthorities(context.Background(), &authorityQueryFixture{}, "tenant", "subject", time.Second); n != 0 || !errors.Is(err, ErrAuthorityUnavailable) {
+		t.Fatal("nil rows admitted", n, err)
+	}
+	if n, err := EraseSubjectAuthorities(context.Background(), q, "tenant", "subject", time.Second); n != 0 || err != nil {
+		t.Fatal("an absent subject did not erase nothing", n, err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if _, err := EraseSubjectAuthorities(ctx, q, "tenant", "subject", time.Second); !errors.Is(err, context.Canceled) {
+		t.Fatal("cancelled call", err)
+	}
+}

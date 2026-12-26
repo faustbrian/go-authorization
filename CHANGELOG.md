@@ -9,6 +9,16 @@ versioning for its Go API and portable policy format.
 
 ### Added
 
+- Add `postgres.EraseSubjectAuthorities`, which stages deletion of a retired
+  subject's authority epoch in every policy namespace of its tenant on the
+  owner's borrowed transaction and returns how many it deleted. Afterwards
+  reads deny and advances conflict. The owner must guarantee the subject ID
+  is never initialized again, because a later `InitializeAuthority` restarts
+  at epoch one.
+- Add `postgres.AuthoritySubjectIndexMigration` and its non-transactional
+  `AuthoritySubjectIndexGoMigration` adapter, a concurrent
+  `(tenant_id,subject_id)` index so `EraseSubjectAuthorities` reaches a
+  subject's epochs without scanning its tenant.
 - Add `VersionedPermissionStatement` validation, defensive cloning and immutable
   complete-body replacement under exact expected/increasing versions. Its
   canonical statement identity must equal the inner permission identity; ordinary
