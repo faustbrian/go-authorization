@@ -49,16 +49,23 @@ type AuthorityScope struct {
 // Validate checks the complete scope without reading or provisioning authority.
 func (s AuthorityScope) Validate() error {
 	for _, id := range []string{string(s.TenantID), s.PolicyNamespace, string(s.SubjectID)} {
-		if len(id) == 0 || len(id) > 128 || !utf8.ValidString(id) {
+		if !validAuthorityID(id) {
 			return ErrInvalidAuthority
-		}
-		for i := 0; i < len(id); i++ {
-			if id[i] <= 32 || id[i] == 127 {
-				return ErrInvalidAuthority
-			}
 		}
 	}
 	return nil
+}
+
+func validAuthorityID(id string) bool {
+	if len(id) == 0 || len(id) > 128 || !utf8.ValidString(id) {
+		return false
+	}
+	for i := 0; i < len(id); i++ {
+		if id[i] <= 32 || id[i] == 127 {
+			return false
+		}
+	}
+	return true
 }
 
 // Key returns a stable version-one session-vector binding, not an authorization
@@ -210,6 +217,50 @@ func RequireAuthority[R AuthorityRows](ctx context.Context, q AuthorityQueryer[R
 		return ErrAuthorityDenied
 	}
 	return nil
+}
+
+const authorityErase = `DELETE FROM authorization_subject_authorities WHERE tenant_id=$1 AND subject_id=$2 RETURNING policy_namespace`
+
+// EraseSubjectAuthorities stages deletion of the subject's authority epoch in
+// every policy namespace of the tenant and returns how many it deleted. It is
+// for retiring a lifecycle subject, such as an anonymized user, whose ID is
+// never initialized again: once erased, RequireAuthority and Get deny and
+// AdvanceAuthority conflicts, but a later InitializeAuthority would restart at
+// epoch one, so the owner must guarantee the subject stays retired. Erasing an
+// absent subject deletes nothing and succeeds. The owner must authorize the
+// erasure, share the transaction with its required evidence and abort on error.
+func EraseSubjectAuthorities[R AuthorityRows](ctx context.Context, q AuthorityQueryer[R], tenant authorization.TenantID, subject authorization.SubjectID, maximumDuration time.Duration) (int, error) {
+	if ctx == nil || nilAuthorityHandle(q) || maximumDuration <= 0 || maximumDuration > time.Minute || !validAuthorityID(string(tenant)) || !validAuthorityID(string(subject)) {
+		return 0, ErrInvalidAuthority
+	}
+	bounded, cancel := context.WithTimeout(ctx, maximumDuration)
+	defer cancel()
+	if err := bounded.Err(); err != nil {
+		return 0, err
+	}
+	rows, err := q.Query(bounded, authorityErase, string(tenant), string(subject))
+	if err != nil {
+		return 0, authorityFailure(bounded, err)
+	}
+	if nilAuthorityHandle(rows) {
+		return 0, ErrAuthorityUnavailable
+	}
+	defer rows.Close()
+	erased := 0
+	for rows.Next() {
+		var namespace string
+		if err := rows.Scan(&namespace); err != nil || !validAuthorityID(namespace) {
+			return 0, authorityFailure(bounded, err)
+		}
+		erased++
+	}
+	if err := rows.Err(); err != nil {
+		return 0, authorityFailure(bounded, err)
+	}
+	if err := bounded.Err(); err != nil {
+		return 0, err
+	}
+	return erased, nil
 }
 
 func authorityQuery[R AuthorityRows](ctx context.Context, q AuthorityQueryer[R], scope AuthorityScope, duration time.Duration, sql string, missing error, extra ...any) (AuthorityRecord, error) {
